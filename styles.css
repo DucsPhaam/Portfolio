@@ -60,10 +60,11 @@ body {
 /* Floating iPhone Liquid-Glass Pill Navigation */
 .topbar {
   position: fixed;
-  top: 16px;
+  top: 14px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1180px, calc(100% - 2.5rem));
+  width: calc(100% - 2.2rem);
+  max-width: 1680px;
   z-index: 50;
   border-radius: 999px;
   background: rgba(18, 18, 22, 0.56);
