@@ -168,10 +168,10 @@ main {
   left: 50%;
   top: 26%;
   transform: translate(-50%, -50%);
-  font-size: clamp(4.2rem, 13.8vw, 13rem);
+  font-size: clamp(2.8rem, 11.2vw, 11.5rem);
   font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 0.92;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
@@ -179,18 +179,17 @@ main {
 }
 
 .word-dim {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.14) 100%);
+  background: linear-gradient(180deg, #b8b8c0 0%, #5c5c66 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .word-lit {
-  background: linear-gradient(180deg, #ffffff 0%, #b4b4bc 85%);
+  background: linear-gradient(180deg, #ffffff 0%, #c8c8d0 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  opacity: 0.94;
 }
 
 /* Hero Layout */
