@@ -57,36 +57,40 @@ body {
   pointer-events: none;
 }
 
-/* Minimalist Top Bar */
+/* Floating iPhone Liquid-Glass Pill Navigation */
 .topbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 2rem));
   z-index: 50;
-  background: rgba(0, 0, 0, 0.58);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  background: rgba(18, 18, 22, 0.56);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .topbar-inner {
-  max-width: 1220px;
-  margin: 0 auto;
-  height: 52px;
-  padding: 0 2rem;
+  height: 48px;
+  padding: 0 0.55rem 0 1.35rem;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  gap: 1rem;
 }
 
 .nav-left {
   display: flex;
-  gap: 1.4rem;
+  gap: 1.2rem;
 }
 
 .nav-left a {
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.66);
   text-decoration: none;
   font-size: 0.78rem;
   font-weight: 500;
@@ -94,15 +98,16 @@ body {
 }
 
 .nav-left a:hover {
-  color: var(--text);
+  color: #ffffff;
 }
 
 .nav-center {
-  color: var(--text);
+  color: #ffffff;
   text-decoration: none;
   font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .nav-right {
@@ -111,7 +116,7 @@ body {
 }
 
 .pill-cta {
-  padding: 0.32rem 0.9rem;
+  padding: 0.4rem 0.95rem;
   border-radius: 999px;
   background: #ffffff;
   color: #000000;
