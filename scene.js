@@ -117,29 +117,27 @@
       ],
     },
     game: {
-      tab: 'PlayerController.cs',
-      badge: 'C# · UNITY',
-      tree: ['Assets/', '  Scripts/', '    PlayerController.cs', '    SanitySystem.cs', '    DialogueGraph.cs', '  Shaders/', '  Scenes/'],
+      tab: 'RealityCharacter.cpp',
+      badge: 'C++ · UE 5.9',
+      tree: ['Source/', '  RenderedReality/', '    RealityCharacter.cpp', '    PerceptionSystem.cpp', '    AnomalyTrigger.cpp', '  Shaders/', '  Maps/'],
       activeFileIdx: 2,
       lines: [
-        ['using UnityEngine;', '#8e8e93'],
+        ['#include "RealityCharacter.h"', '#8e8e93'],
+        ['#include "PerceptionSystem.h"', '#8e8e93'],
         ['', '#52525b'],
-        ['public sealed class PlayerController : MonoBehaviour {', '#ffffff'],
-        ['  [SerializeField] private float moveSpeed = 3.8f;', '#a1a1aa'],
-        ['  private CharacterController _controller;', '#a1a1aa'],
+        ['ARealityCharacter::ARealityCharacter() {', '#ffffff'],
+        ['  PrimaryActorTick.bCanEverTick = true;', '#a1a1aa'],
+        ['  GetCharacterMovement()->MaxWalkSpeed = 380.f;', '#a1a1aa'],
+        ['}', '#ffffff'],
         ['', '#52525b'],
-        ['  private void Awake() {', '#ffffff'],
-        ['    _controller = GetComponent<CharacterController>();', '#e4e4e7'],
-        ['  }', '#ffffff'],
-        ['', '#52525b'],
-        ['  private void Update() {', '#ffffff'],
-        ['    var dir = ReadMovementInput() * moveSpeed;', '#e4e4e7'],
-        ['    _controller.Move(dir * Time.deltaTime);', '#ffffff'],
-        ['  }', '#ffffff'],
+        ['void ARealityCharacter::Tick(float DeltaTime) {', '#ffffff'],
+        ['  Super::Tick(DeltaTime);', '#e4e4e7'],
+        ['  if (Perception) Perception->Update(DeltaTime);', '#e4e4e7'],
+        ['}', '#ffffff'],
       ],
       term: [
-        '$ unity-build --target StandaloneWindows64',
-        'Build succeeded · 60 FPS locked · 0 errors',
+        '$ RunUAT BuildCookRun -platform=Win64',
+        'Build succeeded · UE 5.9 · 60 FPS · 0 errors',
       ],
     },
   };
@@ -560,7 +558,154 @@ document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 })();
 
 // ============================================================================
-// 7. Copy Email + Toast
+// 7. Language Switcher (VI / EN)
+// ============================================================================
+const I18N = {
+  vi: {
+    _title: 'Phạm Anh Đức — Kỹ sư Phần mềm',
+    'nav.engineering': 'Kỹ thuật',
+    'nav.architecture': 'Kiến trúc',
+    'nav.gamedev': 'Làm game',
+    'nav.stack': 'Công nghệ',
+    'nav.contact': 'Liên hệ',
+    'hero.title': 'Viết code như thể<br />đang tăng ca.',
+    'hero.subcopy':
+      '<strong>Developer</strong> tại PLPGROUP CO., LTD (Hà Nội). Phát triển phần mềm xuyên suốt Frontend, Backend, Mobile và theo đuổi Game Engineering độc lập.',
+    'hero.scroll': 'CUỘN ĐỂ MỞ',
+    's1.unit': 'NỀN TẢNG',
+    's1.title': 'Frontend, Backend<br />&amp; Mobile.',
+    's1.subcopy':
+      'Xây dựng và duy trì tính năng xuyên suốt từ giao diện web (React, Next.js, Angular), ứng dụng di động (Flutter, Dart) đến dịch vụ backend (Spring Boot, Node.js, Express).',
+    's2.unit': 'NGÔN NGỮ',
+    's2.title': 'Code sạch mỗi ngày.<br />Hệ thống luôn mở rộng.',
+    's2.subcopy':
+      'Làm việc linh hoạt với <strong>C#, Java, TypeScript, JavaScript, Python &amp; PHP</strong>. Tập trung vào kiến trúc phần mềm dễ bảo trì, thiết kế hệ thống phân tán và tối ưu dữ liệu với PostgreSQL, MySQL, MongoDB &amp; Redis.',
+    's3.title': 'Tạo ra sản phẩm,<br />học từ từng dòng code.',
+    's3.subcopy':
+      'Từ các hệ thống thời gian thực như <strong>CareNow</strong> đến các dự án phần mềm và trò chơi độc lập — luôn ưu tiên nền tảng kỹ thuật vững chắc và khả năng mở rộng lâu dài.',
+    's3.roleLabel': 'VAI TRÒ',
+    's3.locationLabel': 'ĐỊA ĐIỂM',
+    's3.locationVal': 'Hà Nội, Việt Nam · UTC+7',
+    's3.focusLabel': 'TRỌNG TÂM',
+    's3.focusVal': 'Thiết kế hệ thống & Game Dev',
+    's4.unit': 'GAME ĐỘC LẬP',
+    's4.title': 'Rendered Reality.<br />Phát triển trên Unreal Engine 5.9.',
+    's4.subcopy':
+      'Dự án game độc lập đang phát triển cho <strong>PC (Steam)</strong> trên nền tảng Unreal Engine 5.9 — thuộc thể loại kinh dị, tâm lý và bí ẩn, tập trung vào bầu không khí u ám, chiều sâu tâm lý và trải nghiệm khám phá đầy ám ảnh.',
+    's5.title': 'Một kỹ sư.<br />Ba mảng chuyên môn.',
+    's5.subcopy': 'Chọn một mảng bên dưới để xem code trực tiếp trên màn hình MacBook 3D.',
+    's6.tagline': 'Hà Nội, Việt Nam · Cà phê, lo-fi & debug xuyên đêm',
+    's6.title': 'Cùng tạo nên điều thực sự.',
+    's6.copy': 'Sao chép',
+    'grid.col1': 'Backend & Dữ liệu',
+    'grid.langs': 'NGÔN NGỮ',
+    'grid.frameworks': 'FRAMEWORK',
+    'grid.dbs': 'CƠ SỞ DỮ LIỆU',
+    'grid.col2': 'Frontend & Di động',
+    'grid.mobile': 'DI ĐỘNG',
+    'grid.interactive': 'TƯƠNG TÁC',
+    'grid.col3': 'Game & Vận hành',
+    'grid.engines': 'GAME ENGINE',
+    'grid.indie': 'DỰ ÁN ĐỘC LẬP',
+    'grid.tooling': 'CÔNG CỤ',
+    _copiedToast: 'Đã sao chép contact@ducsphaam.id.vn',
+  },
+  en: {
+    _title: 'Phạm Anh Đức — Software Engineer',
+    'nav.engineering': 'Engineering',
+    'nav.architecture': 'Architecture',
+    'nav.gamedev': 'Game Dev',
+    'nav.stack': 'Stack',
+    'nav.contact': 'Contact',
+    'hero.title': "Code like you're<br />in overtime.",
+    'hero.subcopy':
+      '<strong>Developer</strong> at PLPGROUP CO., LTD (Hanoi). Building software across Frontend, Backend, Mobile, and pursuing independent Game Engineering.',
+    'hero.scroll': 'SCROLL TO OPEN',
+    's1.unit': 'PLATFORMS',
+    's1.title': 'Frontend, Backend<br />&amp; Mobile.',
+    's1.subcopy':
+      'Building and maintaining features end-to-end across web interfaces (React, Next.js, Angular), mobile apps (Flutter, Dart), and backend services (Spring Boot, Node.js, Express).',
+    's2.unit': 'LANGUAGES',
+    's2.title': 'Clean code by day.<br />Scalable systems always.',
+    's2.subcopy':
+      'Working fluently with <strong>C#, Java, TypeScript, JavaScript, Python &amp; PHP</strong>. Focused on maintainable software architecture, distributed system design, and data optimization with PostgreSQL, MySQL, MongoDB &amp; Redis.',
+    's3.title': 'Building things,<br />learning every line.',
+    's3.subcopy':
+      'From real-time systems like <strong>CareNow</strong> to independent software and game projects — always prioritizing solid engineering foundations and long-term scalability.',
+    's3.roleLabel': 'ROLE',
+    's3.locationLabel': 'LOCATION',
+    's3.locationVal': 'Hanoi, Vietnam · UTC+7',
+    's3.focusLabel': 'FOCUS',
+    's3.focusVal': 'System Design & Game Dev',
+    's4.unit': 'INDIE TITLE',
+    's4.title': 'Rendered Reality.<br />Built with Unreal Engine 5.9.',
+    's4.subcopy':
+      'An independent game project in development for <strong>PC (Steam)</strong> powered by Unreal Engine 5.9 — a psychological horror and mystery title focused on dark atmosphere, psychological depth, and haunting exploration.',
+    's5.title': 'One engineer.<br />Three crafts.',
+    's5.subcopy': 'Select a layer below to inspect live code on the 3D MacBook screen.',
+    's6.tagline': 'Hanoi, Vietnam · Coffee, lo-fi & late-night debugging',
+    's6.title': "Let's build something real.",
+    's6.copy': 'Copy',
+    'grid.col1': 'Backend & Data',
+    'grid.langs': 'LANGUAGES',
+    'grid.frameworks': 'FRAMEWORKS',
+    'grid.dbs': 'DATABASES',
+    'grid.col2': 'Frontend & Mobile',
+    'grid.mobile': 'MOBILE',
+    'grid.interactive': 'INTERACTIVE',
+    'grid.col3': 'Game & Delivery',
+    'grid.engines': 'GAME ENGINES',
+    'grid.indie': 'INDIE PROJECT',
+    'grid.tooling': 'TOOLING',
+    _copiedToast: 'Copied contact@ducsphaam.id.vn',
+  },
+};
+
+let currentLang = (() => {
+  try {
+    const saved = localStorage.getItem('portfolio_lang');
+    if (saved === 'vi' || saved === 'en') return saved;
+  } catch {}
+  return 'vi';
+})();
+
+function applyLanguage(lang) {
+  const dict = I18N[lang] || I18N.vi;
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.title = dict._title;
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (key && dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-html');
+    if (key && dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
+    const active = btn.getAttribute('data-lang') === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+
+  try {
+    localStorage.setItem('portfolio_lang', lang);
+  } catch {}
+}
+
+document.querySelectorAll('.lang-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const lang = btn.getAttribute('data-lang');
+    if (lang && lang !== currentLang) applyLanguage(lang);
+  });
+});
+
+applyLanguage(currentLang);
+
+// ============================================================================
+// 8. Copy Email + Toast
 // ============================================================================
 const copyBtn = document.getElementById('copy-email');
 const toast = document.getElementById('toast');
@@ -575,9 +720,10 @@ function showToast(msg) {
 }
 
 copyBtn?.addEventListener('click', async () => {
+  const dict = I18N[currentLang] || I18N.vi;
   try {
     await navigator.clipboard.writeText('contact@ducsphaam.id.vn');
-    showToast('Copied contact@ducsphaam.id.vn');
+    showToast(dict._copiedToast);
   } catch {
     showToast('contact@ducsphaam.id.vn');
   }

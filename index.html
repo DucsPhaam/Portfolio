@@ -28,14 +28,18 @@
   <header class="topbar">
     <div class="topbar-inner">
       <nav class="nav-left" aria-label="Sections">
-        <a href="#engineering">Engineering</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#gamedev">Game Dev</a>
-        <a href="#stack">Stack</a>
+        <a href="#engineering" data-i18n="nav.engineering">Kỹ thuật</a>
+        <a href="#architecture" data-i18n="nav.architecture">Kiến trúc</a>
+        <a href="#gamedev" data-i18n="nav.gamedev">Làm game</a>
+        <a href="#stack" data-i18n="nav.stack">Công nghệ</a>
       </nav>
       <a href="#hero" class="nav-center">Phạm Anh Đức</a>
       <div class="nav-right">
-        <a href="#contact" class="pill-cta">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="#contact" class="pill-cta" data-i18n="nav.contact">Liên hệ</a>
       </div>
     </div>
   </header>
@@ -49,8 +53,8 @@
 
       <div class="stage-inner hero-bottom">
         <div class="hero-left reveal">
-          <h1>Code like you're<br />in overtime.</h1>
-          <p class="subcopy">
+          <h1 data-i18n-html="hero.title">Viết code như thể<br />đang tăng ca.</h1>
+          <p class="subcopy" data-i18n-html="hero.subcopy">
             <strong>Developer</strong> tại PLPGROUP CO., LTD (Hà Nội). Phát triển phần mềm
             xuyên suốt Frontend, Backend, Mobile và theo đuổi Game Engineering độc lập.
           </p>
@@ -67,7 +71,7 @@
         </div>
 
         <div class="hero-right mono">
-          <span>SCROLL TO OPEN</span>
+          <span data-i18n="hero.scroll">CUỘN ĐỂ MỞ</span>
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <path d="M12 5v14" />
             <path d="m19 12-7 7-7-7" />
@@ -81,10 +85,10 @@
       <div class="stage-inner align-left">
         <div class="copy-block reveal">
           <div class="big-stat">
-            <span class="counter" data-target="3">3</span><span class="unit">PLATFORMS</span>
+            <span class="counter" data-target="3">3</span><span class="unit" data-i18n="s1.unit">NỀN TẢNG</span>
           </div>
-          <h2>Frontend, Backend<br />&amp; Mobile.</h2>
-          <p class="subcopy">
+          <h2 data-i18n-html="s1.title">Frontend, Backend<br />&amp; Mobile.</h2>
+          <p class="subcopy" data-i18n="s1.subcopy">
             Xây dựng và duy trì tính năng xuyên suốt từ giao diện web (React, Next.js, Angular),
             ứng dụng di động (Flutter, Dart) đến dịch vụ backend (Spring Boot, Node.js, Express).
           </p>
@@ -97,10 +101,10 @@
       <div class="stage-inner align-left">
         <div class="copy-block reveal">
           <div class="big-stat">
-            <span class="counter" data-target="6">6</span><span class="unit">LANGUAGES</span>
+            <span class="counter" data-target="6">6</span><span class="unit" data-i18n="s2.unit">NGÔN NGỮ</span>
           </div>
-          <h2>Clean code by day.<br />Scalable systems always.</h2>
-          <p class="subcopy">
+          <h2 data-i18n-html="s2.title">Code sạch mỗi ngày.<br />Hệ thống luôn mở rộng.</h2>
+          <p class="subcopy" data-i18n-html="s2.subcopy">
             Làm việc linh hoạt với <strong>C#, Java, TypeScript, JavaScript, Python &amp; PHP</strong>.
             Tập trung vào kiến trúc phần mềm dễ bảo trì, thiết kế hệ thống phân tán và tối ưu dữ liệu với
             PostgreSQL, MySQL, MongoDB &amp; Redis.
@@ -113,15 +117,15 @@
     <section class="stage stage-zoom" data-stage="3">
       <div class="stage-inner align-left">
         <div class="copy-block copy-compact reveal">
-          <h2>Building things,<br />learning every line.</h2>
-          <p class="subcopy">
+          <h2 data-i18n-html="s3.title">Tạo ra sản phẩm,<br />học từ từng dòng code.</h2>
+          <p class="subcopy" data-i18n-html="s3.subcopy">
             Từ các hệ thống thời gian thực như <strong>CareNow</strong> đến các dự án phần mềm và
             trò chơi độc lập — luôn ưu tiên nền tảng kỹ thuật vững chắc và khả năng mở rộng lâu dài.
           </p>
           <ul class="mini-metrics mono">
-            <li><span>ROLE</span><strong>Developer · PLPGROUP</strong></li>
-            <li><span>LOCATION</span><strong>Hanoi, Vietnam · UTC+7</strong></li>
-            <li><span>FOCUS</span><strong>System Design &amp; Game Dev</strong></li>
+            <li><span data-i18n="s3.roleLabel">VAI TRÒ</span><strong>Developer · PLPGROUP</strong></li>
+            <li><span data-i18n="s3.locationLabel">ĐỊA ĐIỂM</span><strong data-i18n="s3.locationVal">Hà Nội, Việt Nam · UTC+7</strong></li>
+            <li><span data-i18n="s3.focusLabel">TRỌNG TÂM</span><strong data-i18n="s3.focusVal">Thiết kế hệ thống &amp; Game Dev</strong></li>
           </ul>
         </div>
       </div>
@@ -132,13 +136,13 @@
       <div class="stage-inner align-right">
         <div class="copy-block reveal">
           <div class="big-stat">
-            <span class="counter" data-target="1">1</span><span class="unit">INDIE TITLE</span>
+            <span class="counter" data-target="1">1</span><span class="unit" data-i18n="s4.unit">GAME ĐỘC LẬP</span>
           </div>
-          <h2>Lullaby Paradox.<br />Built with Unity.</h2>
-          <p class="subcopy">
-            Dự án game độc lập đang phát triển cho <strong>PC (Steam)</strong> bằng Unity &amp; C# —
-            kinh dị tâm lý góc nhìn thứ nhất, phong cách hình ảnh anime, lối chơi dẫn dắt cốt truyện
-            và hệ thống đa kết thúc.
+          <h2 data-i18n-html="s4.title">Rendered Reality.<br />Phát triển trên Unreal Engine 5.9.</h2>
+          <p class="subcopy" data-i18n-html="s4.subcopy">
+            Dự án game độc lập đang phát triển cho <strong>PC (Steam)</strong> trên nền tảng Unreal Engine 5.9 —
+            thuộc thể loại kinh dị, tâm lý và bí ẩn, tập trung vào bầu không khí u ám,
+            chiều sâu tâm lý và trải nghiệm khám phá đầy ám ảnh.
           </p>
         </div>
       </div>
@@ -148,8 +152,8 @@
     <section class="stage stage-split" data-stage="5">
       <div class="stage-inner align-left">
         <div class="copy-block reveal">
-          <h2>One engineer.<br />Three crafts.</h2>
-          <p class="subcopy">
+          <h2 data-i18n-html="s5.title">Một kỹ sư.<br />Ba mảng chuyên môn.</h2>
+          <p class="subcopy" data-i18n="s5.subcopy">
             Chọn một mảng bên dưới để xem code trực tiếp trên màn hình MacBook 3D.
           </p>
 
@@ -167,7 +171,7 @@
             <button type="button" class="mode-card" data-view="game">
               <span class="mono mode-tag">03</span>
               <span class="mode-title">Gameplay</span>
-              <span class="mode-sub">C# · Unity Engine</span>
+              <span class="mode-sub">C++ · Unreal Engine 5.9</span>
             </button>
           </div>
         </div>
@@ -179,7 +183,7 @@
       <div class="finale-top">
         <div class="big-stat-sm reveal">
           <span class="counter" data-target="24">24</span><span class="unit">/7</span>
-          <p>Hanoi, Vietnam · Coffee, lo-fi &amp; late-night debugging</p>
+          <p data-i18n="s6.tagline">Hà Nội, Việt Nam · Cà phê, lo-fi &amp; debug xuyên đêm</p>
         </div>
         <div class="hero-backdrop-word finale-word" aria-hidden="true">
           <span class="word-dim">DUCS</span><span class="word-lit">PHAAM</span>
@@ -188,7 +192,7 @@
 
       <div id="contact" class="stage-inner finale-bottom reveal">
         <div class="finale-headline-row">
-          <h2>Let's build something real.</h2>
+          <h2 data-i18n="s6.title">Cùng tạo nên điều thực sự.</h2>
           <div class="cta-row">
             <a href="mailto:contact@ducsphaam.id.vn" class="btn-white">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
@@ -202,7 +206,7 @@
                 <rect width="14" height="14" x="8" y="8" rx="2" />
                 <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
               </svg>
-              <span>Copy</span>
+              <span data-i18n="s6.copy">Sao chép</span>
             </button>
             <a href="https://github.com/DucsPhaam" target="_blank" rel="noopener" class="btn-dark">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -229,29 +233,29 @@
 
         <div class="compare-grid">
           <div class="compare-col">
-            <span class="mono col-title">Backend &amp; Data</span>
-            <div class="compare-item"><span class="mono k">LANGUAGES</span><strong>C# · Java · TypeScript · Python ·
+            <span class="mono col-title" data-i18n="grid.col1">Backend &amp; Dữ liệu</span>
+            <div class="compare-item"><span class="mono k" data-i18n="grid.langs">NGÔN NGỮ</span><strong>C# · Java · TypeScript · Python ·
                 PHP</strong></div>
-            <div class="compare-item"><span class="mono k">FRAMEWORKS</span><strong>Spring Boot · Node.js ·
+            <div class="compare-item"><span class="mono k" data-i18n="grid.frameworks">FRAMEWORK</span><strong>Spring Boot · Node.js ·
                 Express</strong></div>
-            <div class="compare-item"><span class="mono k">DATABASES</span><strong>PostgreSQL · MySQL · MongoDB ·
+            <div class="compare-item"><span class="mono k" data-i18n="grid.dbs">CƠ SỞ DỮ LIỆU</span><strong>PostgreSQL · MySQL · MongoDB ·
                 Redis</strong></div>
           </div>
           <div class="compare-col">
-            <span class="mono col-title">Frontend &amp; Mobile</span>
+            <span class="mono col-title" data-i18n="grid.col2">Frontend &amp; Di động</span>
             <div class="compare-item"><span class="mono k">WEB</span><strong>React · Next.js · Angular · Vite</strong>
             </div>
-            <div class="compare-item"><span class="mono k">MOBILE</span><strong>Flutter · Dart</strong></div>
-            <div class="compare-item"><span class="mono k">INTERACTIVE</span><strong>Three.js · WebGL · Realtime
+            <div class="compare-item"><span class="mono k" data-i18n="grid.mobile">DI ĐỘNG</span><strong>Flutter · Dart</strong></div>
+            <div class="compare-item"><span class="mono k" data-i18n="grid.interactive">TƯƠNG TÁC</span><strong>Three.js · WebGL · Realtime
                 UI</strong></div>
           </div>
           <div class="compare-col">
-            <span class="mono col-title">Game &amp; Delivery</span>
-            <div class="compare-item"><span class="mono k">GAME ENGINES</span><strong>Unity (C#) · Unreal
-                Engine</strong></div>
-            <div class="compare-item"><span class="mono k">INDIE PROJECT</span><strong>Lullaby Paradox · PC
+            <span class="mono col-title" data-i18n="grid.col3">Game &amp; Vận hành</span>
+            <div class="compare-item"><span class="mono k" data-i18n="grid.engines">GAME ENGINE</span><strong>Unreal Engine 5.9 (C++) ·
+                Unity (C#)</strong></div>
+            <div class="compare-item"><span class="mono k" data-i18n="grid.indie">DỰ ÁN ĐỘC LẬP</span><strong>Rendered Reality · PC
                 (Steam)</strong></div>
-            <div class="compare-item"><span class="mono k">TOOLING</span><strong>Docker · Kubernetes · Git ·
+            <div class="compare-item"><span class="mono k" data-i18n="grid.tooling">CÔNG CỤ</span><strong>Docker · Kubernetes · Git ·
                 CI/CD</strong></div>
           </div>
         </div>
